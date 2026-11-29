@@ -1,0 +1,22 @@
+class Solution:
+    def numIslands(self, grid: List[List[str]]) -> int:
+        stack = deque()
+        islands = 0
+        
+        def dfs(x, y):
+            if(x >= 0 and x < len(grid) and y >= 0 and y < len(grid[0])):
+                if grid[x][y] == '1':
+                    grid[x][y] = '0'
+                    dfs(x+1, y)
+                    dfs(x-1, y)
+                    dfs(x, y+1)
+                    dfs(x, y-1)
+
+
+        for x in range(len(grid)):
+            for y in range(len(grid[0])):
+                if(grid[x][y] == '1'):
+                    dfs(x,y)
+                    islands+=1
+
+        return islands
